@@ -1,5 +1,5 @@
 import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../hooks/useCart.ts';
 import {
@@ -22,8 +22,41 @@ export function CartDrawer() {
   } = useCart();
 
   const [customerName, setCustomerName] = useState('');
-  const [customerAddress, setCustomerAddress] = useState('');
+  const [street, setStreet] = useState('');
+  const [addressNumber, setAddressNumber] = useState('');
+  const [neighborhood, setNeighborhood] = useState('');
+  const [city, setCity] = useState('');
+  const [attemptedSubmit, setAttemptedSubmit] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+
+  const cleanName = customerName.trim();
+  const cleanStreet = street.trim();
+  const cleanNumber = addressNumber.trim();
+  const cleanNeighborhood = neighborhood.trim();
+  const cleanCity = city.trim();
+
+  const fieldErrors = useMemo(
+    () => ({
+      name: cleanName.length < 2,
+      street: cleanStreet.length < 2,
+      number: cleanNumber.length < 1,
+      neighborhood: cleanNeighborhood.length < 2,
+      city: cleanCity.length < 2,
+    }),
+    [cleanName, cleanStreet, cleanNumber, cleanNeighborhood, cleanCity]
+  );
+
+  const missingLabels = useMemo(() => {
+    const missing: string[] = [];
+    if (fieldErrors.name) missing.push('nome');
+    if (fieldErrors.street) missing.push('rua');
+    if (fieldErrors.number) missing.push('número');
+    if (fieldErrors.neighborhood) missing.push('bairro');
+    if (fieldErrors.city) missing.push('cidade');
+    return missing;
+  }, [fieldErrors]);
+
+  const isCheckoutFormValid = missingLabels.length === 0;
 
   useEffect(() => {
     if (!isDrawerOpen) {
@@ -39,21 +72,39 @@ export function CartDrawer() {
   }, [isDrawerOpen, closeDrawer]);
 
   useEffect(() => {
-    if (items.length > 0 && validationError) {
+    if (items.length === 0) {
+      setAttemptedSubmit(false);
       setValidationError(null);
     }
-  }, [items.length, validationError]);
+  }, [items.length]);
+
+  useEffect(() => {
+    if (!attemptedSubmit) {
+      return;
+    }
+    if (isCheckoutFormValid) {
+      setValidationError(null);
+    } else {
+      setValidationError(
+        `Preencha os dados obrigatórios para entrega: ${missingLabels.join(', ')}.`
+      );
+    }
+  }, [attemptedSubmit, isCheckoutFormValid, missingLabels]);
 
   if (!isDrawerOpen) {
     return null;
   }
 
+  const formattedAddress = isCheckoutFormValid
+    ? `${cleanStreet}, nº ${cleanNumber} — ${cleanNeighborhood}, ${cleanCity}`
+    : '';
+
   const whatsappConfigured = isStoreWhatsAppConfigured();
   const whatsappUrl =
-    items.length > 0 && whatsappConfigured
+    items.length > 0 && whatsappConfigured && isCheckoutFormValid
       ? buildWhatsAppOrderUrl(items, subtotal, {
-          name: customerName,
-          address: customerAddress,
+          name: cleanName,
+          address: formattedAddress,
         })
       : '#';
 
@@ -62,6 +113,39 @@ export function CartDrawer() {
       'Seu carrinho está vazio. Adicione pelo menos uma peça antes de finalizar pelo WhatsApp.'
     );
   };
+
+  const handleCheckoutClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isCheckoutFormValid) {
+      setAttemptedSubmit(false);
+      setValidationError(null);
+      return;
+    }
+
+    event.preventDefault();
+    setAttemptedSubmit(true);
+    setValidationError(
+      `Preencha os dados obrigatórios para entrega: ${missingLabels.join(', ')}.`
+    );
+
+    const firstInvalidId = fieldErrors.name
+      ? 'checkout-name'
+      : fieldErrors.street
+        ? 'checkout-street'
+        : fieldErrors.number
+          ? 'checkout-number'
+          : fieldErrors.neighborhood
+            ? 'checkout-neighborhood'
+            : 'checkout-city';
+
+    document.getElementById(firstInvalidId)?.focus();
+  };
+
+  const inputClassName = (hasError: boolean) =>
+    `w-full min-h-[44px] px-3 py-2 text-sm rounded-md bg-white/80 border text-userama-ink placeholder:text-userama-ink-muted/70 transition-colors ${
+      attemptedSubmit && hasError
+        ? 'border-red-500 ring-1 ring-red-400/60'
+        : 'border-userama-border'
+    }`;
 
   return (
     <div
@@ -204,39 +288,111 @@ export function CartDrawer() {
 
               <div className="pt-4 border-t border-userama-border space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.1em] text-userama-ink-muted">
-                  Dados para agilizar seu pedido (opcional)
+                  Dados para entrega (obrigatório)
                 </p>
+
                 <div>
                   <label
                     htmlFor="checkout-name"
                     className="block text-xs font-medium text-userama-ink mb-1"
                   >
-                    Seu nome
+                    Seu nome <span className="text-red-700" aria-hidden="true">*</span>
                   </label>
                   <input
                     id="checkout-name"
                     type="text"
+                    required
+                    aria-required="true"
+                    aria-invalid={attemptedSubmit && fieldErrors.name}
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Ex.: Mariana Silva"
-                    className="w-full min-h-[44px] px-3 py-2 text-sm rounded-md bg-white/80 border border-userama-border text-userama-ink placeholder:text-userama-ink-muted/70"
+                    className={inputClassName(fieldErrors.name)}
                   />
                 </div>
-                <div>
-                  <label
-                    htmlFor="checkout-address"
-                    className="block text-xs font-medium text-userama-ink mb-1"
-                  >
-                    Endereço de entrega
-                  </label>
-                  <input
-                    id="checkout-address"
-                    type="text"
-                    value={customerAddress}
-                    onChange={(e) => setCustomerAddress(e.target.value)}
-                    placeholder="Rua, número, bairro e cidade"
-                    className="w-full min-h-[44px] px-3 py-2 text-sm rounded-md bg-white/80 border border-userama-border text-userama-ink placeholder:text-userama-ink-muted/70"
-                  />
+
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div className="col-span-2">
+                    <label
+                      htmlFor="checkout-street"
+                      className="block text-xs font-medium text-userama-ink mb-1"
+                    >
+                      Rua <span className="text-red-700" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="checkout-street"
+                      type="text"
+                      required
+                      aria-required="true"
+                      aria-invalid={attemptedSubmit && fieldErrors.street}
+                      value={street}
+                      onChange={(e) => setStreet(e.target.value)}
+                      placeholder="Ex.: Rua das Flores"
+                      className={inputClassName(fieldErrors.street)}
+                    />
+                  </div>
+
+                  <div className="col-span-1">
+                    <label
+                      htmlFor="checkout-number"
+                      className="block text-xs font-medium text-userama-ink mb-1"
+                    >
+                      Número <span className="text-red-700" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="checkout-number"
+                      type="text"
+                      required
+                      aria-required="true"
+                      aria-invalid={attemptedSubmit && fieldErrors.number}
+                      value={addressNumber}
+                      onChange={(e) => setAddressNumber(e.target.value)}
+                      placeholder="Ex.: 120"
+                      className={inputClassName(fieldErrors.number)}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label
+                      htmlFor="checkout-neighborhood"
+                      className="block text-xs font-medium text-userama-ink mb-1"
+                    >
+                      Bairro <span className="text-red-700" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="checkout-neighborhood"
+                      type="text"
+                      required
+                      aria-required="true"
+                      aria-invalid={attemptedSubmit && fieldErrors.neighborhood}
+                      value={neighborhood}
+                      onChange={(e) => setNeighborhood(e.target.value)}
+                      placeholder="Ex.: Centro"
+                      className={inputClassName(fieldErrors.neighborhood)}
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="checkout-city"
+                      className="block text-xs font-medium text-userama-ink mb-1"
+                    >
+                      Cidade <span className="text-red-700" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="checkout-city"
+                      type="text"
+                      required
+                      aria-required="true"
+                      aria-invalid={attemptedSubmit && fieldErrors.city}
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="Ex.: Fortaleza"
+                      className={inputClassName(fieldErrors.city)}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -280,8 +436,9 @@ export function CartDrawer() {
               {whatsappConfigured ? (
                 <a
                   href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={isCheckoutFormValid ? '_blank' : undefined}
+                  rel={isCheckoutFormValid ? 'noopener noreferrer' : undefined}
+                  onClick={handleCheckoutClick}
                   className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-md bg-userama-bg-dark text-userama-text text-sm font-semibold hover:bg-userama-bg-deep transition-colors"
                 >
                   <MessageCircle size={18} aria-hidden="true" />
