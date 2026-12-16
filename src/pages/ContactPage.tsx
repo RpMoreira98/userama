@@ -46,7 +46,14 @@ export function ContactPage() {
             </li>
             <li className="flex items-start gap-3">
               <Instagram size={18} aria-hidden="true" className="text-userama-bg-deep shrink-0 mt-0.5" />
-              <span>@userama</span>
+              <a
+                href="https://www.instagram.com/useramaa_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-userama-ink hover:underline underline-offset-4 transition-colors"
+              >
+                @useramaa_
+              </a>
             </li>
             <li className="flex items-start gap-3">
               <MapPin size={18} aria-hidden="true" className="text-userama-bg-deep shrink-0 mt-0.5" />
