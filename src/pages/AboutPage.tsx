@@ -11,7 +11,7 @@ export function AboutPage() {
           Sobre a USERAMA
         </h1>
         <p className="text-sm sm:text-base text-userama-text-strong/90 max-w-2xl leading-relaxed">
-          Nascemos com o propósito de traduzir a rotina feminina em peças leves, versáteis e atemporais.
+          Nossa curadoria reúne peças que valorizam a feminilidade, com atenção especial à alfaiataria, aos cortes impecáveis, às modelagens atemporais e aos detalhes que fazem toda a diferença.
         </p>
       </header>
 
@@ -21,7 +21,10 @@ export function AboutPage() {
             Nossa essência
           </h2>
           <p>
-            A USERAMA acredita em um guarda-roupa inteligente, construído com tecidos naturais, cartela de cores harmônica e modelagens que respeitam o movimento do corpo. Cada coleção é pensada em pequenas tiragens, priorizando o caimento e a durabilidade acima de tendências passageiras.
+            Acreditamos em uma moda que valoriza a mulher em sua individualidade. Em peças que atravessam tendências, na sofisticação dos clássicos e na beleza de uma produção bem pensada.
+          </p>
+          <p>
+            Acreditamos que se vestir bem é também uma forma de expressão, de autoestima e de reconhecer a própria identidade. Por isso, escolhemos cada peça com cuidado, priorizando a elegância, a feminilidade, a qualidade e a versatilidade.
           </p>
         </section>
 
