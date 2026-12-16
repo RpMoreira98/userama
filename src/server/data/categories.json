@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cat-roupas",
+    "slug": "roupas",
+    "name": "Roupas",
+    "description": "Vestidos, blusas, calças, saias e conjuntos com cortes atemporais e tecidos naturais.",
+    "image": "/src/assets/images/hero_userama_editorial_1796676027339.jpg",
+    "featured": true
+  },
+  {
+    "id": "cat-sapatos",
+    "slug": "sapatos",
+    "name": "Sapatos",
+    "description": "Scarpins, sandálias e calçados femininos em couro e suede de acabamento refinado.",
+    "image": "/src/assets/images/product_sapatos_scarpin_1797038868266.jpg",
+    "featured": true
+  }
+]

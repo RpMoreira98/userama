@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@layer base {
+  html {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #9A8B84;
+    color: #F1D8DF;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #9A8B84;
+    color: #F1D8DF;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Estados de foco visíveis e acessíveis para navegação por teclado */
+  :focus-visible {
+    outline: 2px solid #F1D8DF;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

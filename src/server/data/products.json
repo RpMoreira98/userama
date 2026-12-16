@@ -1,0 +1,238 @@
+[
+  {
+    "id": "usr-001",
+    "slug": "vestido-midi-seda-atelier",
+    "name": "Vestido Midi Seda Atelier",
+    "category": "roupas",
+    "categoryLabel": "Roupas",
+    "price": 489.9,
+    "description": "Vestido midi em crepe de seda com decote sutil em V, mangas longas de punho macio e caimento fluido que valoriza a silhueta com naturalidade.",
+    "composition": "100% Seda Pura com forro em viscose respirável",
+    "care": "Lavagem delicada à mão em água fria. Secar à sombra.",
+    "images": [
+      "/src/assets/images/hero_userama_editorial_1796676027339.jpg",
+      "/src/assets/images/product_saia_midi_1796676028237.jpg"
+    ],
+    "sizes": ["PP", "P", "M", "G", "GG"],
+    "colors": [
+      { "name": "Rosa Antigo", "hex": "#B78F98" },
+      { "name": "Taupe Natural", "hex": "#9A8B84" }
+    ],
+    "featured": true,
+    "isNew": true,
+    "stock": 14,
+    "createdAt": "2026-12-01T10:00:00Z"
+  },
+  {
+    "id": "usr-002",
+    "slug": "scarpin-slingback-suede-blush",
+    "name": "Scarpin Slingback Suede Blush",
+    "category": "sapatos",
+    "categoryLabel": "Sapatos",
+    "price": 429.9,
+    "description": "Scarpin slingback de bico fino em suede macio com salto baixo elegante e fivela ajustável dourada. Conforto e sofisticação do escritório ao jantar.",
+    "composition": "Cabedal em Suede Legítimo; forro e palmilha em couro macio",
+    "care": "Limpar com escova seca de cerdas macias. Guardar no saquinho protetor.",
+    "images": [
+      "/src/assets/images/product_sapatos_scarpin_1797038868266.jpg"
+    ],
+    "sizes": ["35", "36", "37", "38", "39"],
+    "colors": [
+      { "name": "Blush Suede", "hex": "#DFB8C0" },
+      { "name": "Nude Rosado", "hex": "#D7BDB8" }
+    ],
+    "featured": true,
+    "isNew": true,
+    "stock": 10,
+    "createdAt": "2026-11-30T15:00:00Z"
+  },
+  {
+    "id": "usr-003",
+    "slug": "blusa-drapeada-crepe-rose",
+    "name": "Blusa Drapeada Crepe Rosé",
+    "category": "roupas",
+    "categoryLabel": "Roupas",
+    "price": 279.9,
+    "description": "Blusa com decote degagê suave, ombros levemente franzidos e punhos abotoados. Ideal para transitar entre o escritório e ocasiões noturnas.",
+    "composition": "72% Acetato, 28% Viscose",
+    "care": "Lavar em ciclo delicado dentro de saquinho protetor.",
+    "images": [
+      "/src/assets/images/product_blusa_seda_1796676028091.jpg",
+      "/src/assets/images/hero_userama_editorial_1796676027339.jpg"
+    ],
+    "sizes": ["PP", "P", "M", "G"],
+    "colors": [
+      { "name": "Blush Rosé", "hex": "#F1D8DF" },
+      { "name": "Off-White", "hex": "#F5EFEA" }
+    ],
+    "featured": true,
+    "isNew": true,
+    "stock": 18,
+    "createdAt": "2026-11-28T14:30:00Z"
+  },
+  {
+    "id": "usr-004",
+    "slug": "sandalia-tiras-couro-espresso",
+    "name": "Sandália Tiras Couro Espresso",
+    "category": "sapatos",
+    "categoryLabel": "Sapatos",
+    "price": 389.9,
+    "description": "Sandália feminina de bico quadrado com tiras delicadas cruzadas e salto bloco estruturado. Estabilidade e leveza para produções diurnas ou noturnas.",
+    "composition": "100% Couro Bovino Macio com solado laqueado antiderrapante",
+    "care": "Limpar com pano levemente umedecido e hidratar o couro periodicamente.",
+    "images": [
+      "/src/assets/images/product_sapatos_sandalia_1797038868602.jpg"
+    ],
+    "sizes": ["34", "35", "36", "37", "38", "39"],
+    "colors": [
+      { "name": "Espresso Taupe", "hex": "#6E5D55" },
+      { "name": "Cacau", "hex": "#54453E" }
+    ],
+    "featured": true,
+    "isNew": true,
+    "stock": 12,
+    "createdAt": "2026-11-27T11:20:00Z"
+  },
+  {
+    "id": "usr-005",
+    "slug": "calca-alfaiataria-pregas-espresso",
+    "name": "Calça Alfaiataria Pregas Espresso",
+    "category": "roupas",
+    "categoryLabel": "Roupas",
+    "price": 399.9,
+    "description": "Calça pantalona de cintura alta com pregas frontais profundas, bolsos faca e fechamento invisível por colchetes. Estrutura impecável e toque macio.",
+    "composition": "65% Viscose, 32% Linho, 3% Elastano",
+    "care": "Passar a ferro em temperatura branda pelo avesso.",
+    "images": [
+      "/src/assets/images/product_calca_alfaiataria_1796676028486.jpg",
+      "/src/assets/images/product_conjunto_linho_1796676028168.jpg"
+    ],
+    "sizes": ["36", "38", "40", "42", "44"],
+    "colors": [
+      { "name": "Taupe Espresso", "hex": "#7D6A62" },
+      { "name": "Areia", "hex": "#C7B8AC" }
+    ],
+    "featured": true,
+    "isNew": false,
+    "stock": 12,
+    "createdAt": "2026-11-26T09:15:00Z"
+  },
+  {
+    "id": "usr-006",
+    "slug": "conjunto-colete-calca-linho-areia",
+    "name": "Conjunto Colete & Calça Linho",
+    "category": "roupas",
+    "categoryLabel": "Roupas",
+    "price": 599.9,
+    "originalPrice": 679.9,
+    "description": "Conjunto de alfaiataria em linho misto composto por colete estruturado com botões em madrepérola e calça reta de caimento alongado.",
+    "composition": "55% Linho, 45% Viscose",
+    "care": "Lavagem a seco ou ciclo delicado. Passar com vapor.",
+    "images": [
+      "/src/assets/images/product_conjunto_linho_1796676028168.jpg",
+      "/src/assets/images/product_calca_alfaiataria_1796676028486.jpg"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": [
+      { "name": "Areia Taupe", "hex": "#C2B4A6" },
+      { "name": "Mineral Escuro", "hex": "#594B45" }
+    ],
+    "featured": true,
+    "isNew": false,
+    "stock": 8,
+    "createdAt": "2026-11-20T16:40:00Z"
+  },
+  {
+    "id": "usr-007",
+    "slug": "saia-midi-acetinada-champagne",
+    "name": "Saia Midi Acetinada Champagne",
+    "category": "roupas",
+    "categoryLabel": "Roupas",
+    "price": 329.9,
+    "description": "Saia midi cortada no viés em cetim fosco de toque sedoso. Cós anatômico que abraça a cintura sem marcar e movimento leve ao caminhar.",
+    "composition": "96% Viscose Acetinada, 4% Elastano",
+    "care": "Lavagem manual. Não torcer.",
+    "images": [
+      "/src/assets/images/product_saia_midi_1796676028237.jpg",
+      "/src/assets/images/product_blusa_seda_1796676028091.jpg"
+    ],
+    "sizes": ["PP", "P", "M", "G"],
+    "colors": [
+      { "name": "Champagne Blush", "hex": "#E3C7BE" },
+      { "name": "Cacau Suave", "hex": "#8A766E" }
+    ],
+    "featured": false,
+    "isNew": true,
+    "stock": 10,
+    "createdAt": "2026-11-18T11:00:00Z"
+  },
+  {
+    "id": "usr-008",
+    "slug": "mule-salto-baixo-suede-rose",
+    "name": "Scarpin Bico Fino Rosé Mineral",
+    "category": "sapatos",
+    "categoryLabel": "Sapatos",
+    "price": 449.9,
+    "originalPrice": 499.9,
+    "description": "Modelo clássico com recorte lateral delicado e palmilha acolchoada de longa duração. Ideal para eventos, trabalho e produções monocromáticas.",
+    "composition": "Suede Premium com acabamento hidrorrepelente",
+    "care": "Evitar contato direto com água e armazenar em local arejado.",
+    "images": [
+      "/src/assets/images/product_sapatos_scarpin_1797038868266.jpg"
+    ],
+    "sizes": ["35", "36", "37", "38", "39"],
+    "colors": [
+      { "name": "Rosé Mineral", "hex": "#D9B6BE" }
+    ],
+    "featured": false,
+    "isNew": false,
+    "stock": 9,
+    "createdAt": "2026-11-14T10:30:00Z"
+  },
+  {
+    "id": "usr-009",
+    "slug": "sandalia-salto-bloco-couro-natural",
+    "name": "Sandália Salto Bloco Couro Natural",
+    "category": "sapatos",
+    "categoryLabel": "Sapatos",
+    "price": 359.9,
+    "description": "Sandália de tiras finas com ajuste no tornozelo e salto bloco de 5 cm que garante conforto o dia inteiro.",
+    "composition": "Couro legítimo macio e palmilha anatômica",
+    "care": "Limpar com flanela seca após o uso.",
+    "images": [
+      "/src/assets/images/product_sapatos_sandalia_1797038868602.jpg"
+    ],
+    "sizes": ["34", "35", "36", "37", "38"],
+    "colors": [
+      { "name": "Taupe Escuro", "hex": "#665852" },
+      { "name": "Amêndoa", "hex": "#B59C8E" }
+    ],
+    "featured": false,
+    "isNew": false,
+    "stock": 11,
+    "createdAt": "2026-11-10T12:00:00Z"
+  },
+  {
+    "id": "usr-010",
+    "slug": "camisa-minimalista-algodao-pima",
+    "name": "Camisa Minimalista Algodão Pima",
+    "category": "roupas",
+    "categoryLabel": "Roupas",
+    "price": 259.9,
+    "description": "Camisa de corte reto com carcela oculta, gola clássica desestruturada e toque ultra macio em algodão pima de alta gramatura.",
+    "composition": "100% Algodão Pima Peruano",
+    "care": "Lavar na máquina em ciclo suave até 30°C.",
+    "images": [
+      "/src/assets/images/product_blusa_seda_1796676028091.jpg"
+    ],
+    "sizes": ["PP", "P", "M", "G", "GG"],
+    "colors": [
+      { "name": "Quartzo", "hex": "#F1D8DF" },
+      { "name": "Branco Pérola", "hex": "#FAF6F4" }
+    ],
+    "featured": false,
+    "isNew": false,
+    "stock": 20,
+    "createdAt": "2026-11-05T15:10:00Z"
+  }
+]

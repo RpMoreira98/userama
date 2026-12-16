@@ -1,0 +1,6 @@
+{
+  "name": "USERAMA — Moda Feminina",
+  "description": "Loja virtual minimalista de moda feminina USERAMA com catálogo completo, carrinho persistente e finalização de pedidos via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
