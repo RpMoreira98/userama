@@ -1,9 +1,10 @@
-import 'dotenv/config';
+import './src/server/lib/appRoot.ts';
 import './src/server/lib/envGuard.ts';
 import cors from 'cors';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
+import { APP_ROOT } from './src/server/lib/appRoot.ts';
 import {
   apiErrorHandler,
   apiNotFoundHandler,
@@ -25,30 +26,38 @@ async function startServer(): Promise<void> {
     .filter(Boolean);
 
   app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin) {
-          callback(null, true);
-          return;
-        }
-        if (configuredOrigins.length > 0) {
-          callback(null, configuredOrigins.includes(origin));
-          return;
-        }
-        try {
-          const parsed = new URL(origin);
-          const isLocal =
-            parsed.hostname === 'localhost' ||
-            parsed.hostname === '127.0.0.1' ||
-            parsed.hostname.endsWith('.run.app') ||
-            parsed.hostname.endsWith('.onrender.com');
-          callback(null, isLocal);
-        } catch {
-          callback(null, false);
-        }
-      },
-      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+    cors((req, callback) => {
+      const origin = req.header('Origin');
+      const baseOptions = {
+        methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+      };
+
+      if (!origin) {
+        callback(null, { ...baseOptions, origin: true });
+        return;
+      }
+
+      try {
+        const parsed = new URL(origin);
+        const requestHost = req.header('Host');
+        const isSameHost = Boolean(requestHost && parsed.host === requestHost);
+        const isConfigured = configuredOrigins.includes(origin);
+        const isTrustedPlatform =
+          parsed.hostname === 'localhost' ||
+          parsed.hostname === '127.0.0.1' ||
+          parsed.hostname.endsWith('.run.app') ||
+          parsed.hostname.endsWith('.onrender.com') ||
+          parsed.hostname.endsWith('.hostingersite.com');
+
+        const allowed =
+          isSameHost ||
+          (configuredOrigins.length > 0 ? isConfigured : isTrustedPlatform);
+
+        callback(null, { ...baseOptions, origin: allowed });
+      } catch {
+        callback(null, { ...baseOptions, origin: false });
+      }
     })
   );
 
@@ -66,12 +75,13 @@ async function startServer(): Promise<void> {
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
+      root: APP_ROOT,
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
+    const distDir = path.resolve(APP_ROOT, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       const indexFile = path.join(distDir, 'index.html');

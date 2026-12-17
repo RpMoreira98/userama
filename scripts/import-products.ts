@@ -1,6 +1,7 @@
-import 'dotenv/config';
+import '../src/server/lib/appRoot.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { APP_ROOT } from '../src/server/lib/appRoot.ts';
 import { supabase } from '../src/server/lib/supabase.ts';
 import {
   isValidCategorySlug,
@@ -12,7 +13,7 @@ async function main(): Promise<void> {
   const customArg = process.argv[2]?.trim();
   const targetFile = customArg
     ? path.resolve(process.cwd(), customArg)
-    : path.resolve(process.cwd(), 'src', 'server', 'data', 'products.json');
+    : path.resolve(APP_ROOT, 'src', 'server', 'data', 'products.json');
 
   console.log(`[Import] Lendo arquivo: ${targetFile}`);
   const raw = await fs.readFile(targetFile, 'utf-8');

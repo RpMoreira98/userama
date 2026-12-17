@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { APP_ROOT } from '../lib/appRoot.ts';
 import { ValidationError } from '../lib/errors.ts';
 import { IMAGES_BUCKET, SUPABASE_URL, supabase } from '../lib/supabase.ts';
 import type {
@@ -13,7 +14,7 @@ import type {
   UpdateProductInput,
 } from '../types/product.types.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'src', 'server', 'data');
+const DATA_DIR = path.resolve(APP_ROOT, 'src', 'server', 'data');
 
 const CATEGORY_LABELS: Record<CategorySlug, string> = {
   roupas: 'Roupas',

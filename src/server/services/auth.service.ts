@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { APP_ROOT } from '../lib/appRoot.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'src', 'server', 'data');
+const DATA_DIR = path.resolve(APP_ROOT, 'src', 'server', 'data');
 const ADMIN_FILE = path.resolve(DATA_DIR, 'admin.json');
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
